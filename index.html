@@ -66,7 +66,7 @@ h1{font-family:var(--sans);font-weight:700;font-size:clamp(2.2rem,5.4vw,3.1rem);
 /* sections */
 main>section+section{margin-top:56px}
 h2{font-family:var(--sans);font-weight:700;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);background:var(--bar,var(--lime));min-height:46px;display:flex;align-items:center;justify-content:flex-end;text-align:right;width:50vw;margin:0 0 1.6rem calc(50% - 50vw);padding:0 24px}
-#interests{--bar:#e2e736} #bio{--bar:#7fd1c7} #honors{--bar:#a6d96a} #service{--bar:#7fd1c7} #publications{--bar:#ffd23f} #talks{--bar:#e2e736} #teaching{--bar:#7fd1c7} #news{--bar:#ffd23f} #contact{--bar:#a6d96a}
+#latest{--bar:#ffd23f} #interests{--bar:#e2e736} #bio{--bar:#7fd1c7} #honors{--bar:#a6d96a} #service{--bar:#7fd1c7} #publications{--bar:#ffd23f} #talks{--bar:#e2e736} #teaching{--bar:#7fd1c7} #news{--bar:#ffd23f} #contact{--bar:#a6d96a}
 .news{display:grid;gap:1rem;list-style:none;padding:0;margin:0}
 .news li{padding:.9rem 1rem;background:var(--gray);border-left:4px solid var(--bar,#ffd23f)}
 .news .src{display:block;font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:.15rem}
@@ -106,7 +106,7 @@ section>p+p{margin-top:.9em}
 .svc-t{font-family:var(--sans);font-weight:700;font-size:1.12rem;letter-spacing:-.01em;color:var(--navy);margin-top:.2rem}
 .svc-d{font-size:.95rem;line-height:1.55;color:#33333a;margin-top:.35rem}
 @media (max-width:640px){.svc-cards{grid-template-columns:1fr}}
-.highlight{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center;margin-top:28px;padding:22px;background:#f8fae0;border-left:4px solid var(--lime)}
+.highlight{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center;margin-top:0;padding:22px;background:#f8fae0;border-left:4px solid var(--lime)}
 .hl-video{aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;position:relative}
 .hl-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hl-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:linear-gradient(135deg,#343b6a,#1f2547);cursor:pointer;display:block}
@@ -120,6 +120,11 @@ section>p+p{margin-top:.9em}
 .hl-text p:not(.hl-label):not(.hl-links){font-size:.98rem;line-height:1.6;color:#33333a}
 .hl-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.7rem;font-family:var(--sans);font-weight:600;font-size:.95rem}
 @media (max-width:700px){.highlight{grid-template-columns:1fr;padding:16px}}
+.latest-item{margin-top:16px;padding:20px 22px;background:#eef8f6;border-left:4px solid #7fd1c7}
+.latest-item .hl-label{background:#7fd1c7}
+.latest-item .lt-title{font-family:var(--sans);font-weight:700;font-size:1.2rem;line-height:1.3;letter-spacing:-.015em;margin:.55rem 0 .4rem}
+.latest-item p:not(.hl-label){font-size:.98rem;line-height:1.6;color:#33333a}
+@media (max-width:700px){.latest-item{padding:16px}}
 
 /* footer */
 .foot{margin-top:64px;border-top:4px solid var(--lime);background:var(--gray);padding:22px 0 30px;font-family:var(--sans);font-size:.88rem;color:var(--muted)}
@@ -157,11 +162,14 @@ section>p+p{margin-top:.9em}
         <div><dt>Affiliations</dt><dd>Researcher, KTH Royal Institute of Technology, Sweden<br/>Research Scientist, IBM Quantum (on sabbatical)<br/>Visiting Scientist, RIKEN Center for Quantum Computing, Japan</dd></div>
         <div><dt>Email</dt><dd><a href="mailto:morl@kth.se">morl@kth.se</a> (KTH)<br/><a href="mailto:rahaman1@ibm.com">rahaman1@ibm.com</a> (IBM Quantum)</dd></div>
         <div><dt>Education</dt><dd>Ph.D. (Quantum Algorithms) and M.S. (Research), IIT Kharagpur</dd></div>
-        <div><dt>Professional</dt><dd>Senior Member, IEEE<br/>Reviewer for Springer Nature and IEEE journals</dd></div>
+        <div><dt>Professional</dt><dd>Senior Member, IEEE<br/>Reviewer for Nature journals and IEEE Transactions</dd></div>
         <div><dt>Profiles</dt><dd><a href="https://scholar.google.com/citations?user=_ZZbn1MAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://www.linkedin.com/in/mostafizur-rahaman-phd-0698b3a6/" target="_blank" rel="noopener">LinkedIn</a></dd></div>
       </dl>
     </div>
+  </section>
 
+  <section id="latest" aria-labelledby="h-latest">
+    <h2 id="h-latest">Latest</h2>
     <aside class="highlight" aria-labelledby="hl-title">
       <div class="hl-video">
         <button type="button" class="hl-play" id="hl-play" aria-label="Play the talk video: Quantum Machine Learning for Near-Term Quantum Hardware">
@@ -170,12 +178,17 @@ section>p+p{margin-top:.9em}
         </button>
       </div>
       <div class="hl-text">
-        <p class="hl-label">Recent talk</p>
+        <p class="hl-label">Invited talk, November 2026</p>
         <h2 class="hl-title" id="hl-title">Quantum Machine Learning for Near-Term Quantum Hardware</h2>
         <p>Invited talk at Europe-Asia Quantum Horizons 2026, hosted by NTU Singapore, 7 November 2026. The talk covers quantum machine learning for today's quantum devices, including quantum reservoir computing.</p>
         <p class="hl-links"><a href="https://www.youtube.com/watch?v=ZiAK0fJsbAk" target="_blank" rel="noopener">Watch on YouTube</a><a href="https://horizons.eaq.events/#prednasejici" target="_blank" rel="noopener">Event page</a></p>
       </div>
     </aside>
+    <div class="latest-item" aria-labelledby="lt-ki">
+      <p class="hl-label">Teaching, Spring 2027</p>
+      <h3 class="lt-title" id="lt-ki">Invited to teach in the course AI for Medicine at Karolinska Institutet</h3>
+      <p>I will teach the quantum computing part of the course AI for Medicine at Karolinska Institutet, Solna, in the Spring 2027 session.</p>
+    </div>
   </section>
 
   <section id="interests" aria-labelledby="h-int">
@@ -208,9 +221,9 @@ section>p+p{margin-top:.9em}
     <h2 id="h-svc">Professional Service</h2>
     <div class="svc-cards">
       <div class="svc"><p class="svc-k">Membership</p><p class="svc-t">Senior Member, IEEE</p><p class="svc-d">Institute of Electrical and Electronics Engineers.</p></div>
-      <div class="svc"><p class="svc-k">Peer review, 2025 – present</p><p class="svc-t">Reviewer for Springer Nature and IEEE journals</p><p class="svc-d">Quantum information and computing, including Scientific Reports, Quantum Information Processing, Quantum Machine Intelligence, EPJ Quantum Technology and IEEE Transactions.</p></div>
+      <div class="svc"><p class="svc-k">Peer review, 2025 – present</p><p class="svc-t">Reviewer for Nature journals and IEEE Transactions</p><p class="svc-d">Quantum information and computing, including Scientific Reports and IEEE Transactions, as well as Quantum Information Processing, Quantum Machine Intelligence and EPJ Quantum Technology.</p></div>
     </div>
-    <h3>Conference leadership</h3>
+    <h3>Conference Committee</h3>
     <ul class="list">
       <li><b>2026.</b> TPC Chair, SPARC International Symposium on Quantum Computing and Applications (SPARC-QC 2026), NIT Rourkela.</li>
       <li><b>2023.</b> TPC Chair, IEEE 97th Vehicular Technology Conference (VTC2023-Spring), Florence, Italy.</li>
@@ -256,7 +269,7 @@ section>p+p{margin-top:.9em}
     <h3>Book</h3>
     <ul class="list"><li>M. Rahaman and R. Goel, <i>Ket Zero and Ket One</i>, Goyal Publishers (2026). An introductory quantum computing book for students and practitioners. <a href="https://www.amazon.in/gp/product/B0G6D2HT3G" target="_blank" rel="noopener">Amazon</a>, <a href="https://drive.google.com/file/d/10PoERiUmUSmo5BAbV-c099Y1nAnbrB7L/view?usp=sharing" target="_blank" rel="noopener">table of contents</a>.</li></ul>
     <h3>Courses</h3>
-    <ul class="list"><li><b>2025 – 2026.</b> AICTE Faculty Development Programme. Lectures in Foundations of Quantum Technology (QT01), Quantum Computing (QT05) and Quantum Information and Communication (QT06).</li><li><b>Spring 2025.</b> Visiting Fellow, S. N. Bose National Centre for Basic Sciences, Kolkata. Taught the course Quantum Computing and Its Applications.</li><li><b>Feb 2025.</b> Instructor, QT01 Survey of Quantum Technology, IIT Kanpur. Recorded 20 hours of lectures under the National Quantum Mission.</li><li><b>2022 – 2023.</b> PMRF external teaching assistantship. Algorithm Design and Analysis; Mathematics for Machine Learning.</li><li><b>2021 – 2022.</b> Teaching assistant, NPTEL. Signal Processing for mm-Wave Communication for 5G and Beyond.</li></ul>
+    <ul class="list"><li><b>Spring 2027.</b> Invited teacher, AI for Medicine, Karolinska Institutet, Solna. Quantum computing part of the course.</li><li><b>2025 – 2026.</b> AICTE Faculty Development Programme. Lectures in Foundations of Quantum Technology (QT01), Quantum Computing (QT05) and Quantum Information and Communication (QT06).</li><li><b>Spring 2025.</b> Visiting Fellow, S. N. Bose National Centre for Basic Sciences, Kolkata. Taught the course Quantum Computing and Its Applications.</li><li><b>Feb 2025.</b> Instructor, QT01 Survey of Quantum Technology, IIT Kanpur. Recorded 20 hours of lectures under the National Quantum Mission.</li><li><b>2022 – 2023.</b> PMRF external teaching assistantship. Algorithm Design and Analysis; Mathematics for Machine Learning.</li><li><b>2021 – 2022.</b> Teaching assistant, NPTEL. Signal Processing for mm-Wave Communication for 5G and Beyond.</li></ul>
     <h3>Mentoring</h3>
     <p>I enjoy mentoring students and early-career researchers on focused problems in quantum algorithms, quantum information processing and hardware-aware quantum computing, through IBM Research internships, the IBM Quantum Global Research Mentorship program and collaborative academic projects.</p>
     <ul class="list"><li><b>Yash Saxena</b>, IBM Research Summer Internship, 2026. Ph.D. researcher in Physics, National Tsing Hua University, Taiwan. Co-mentored work on a utility-scale workload knowledge base and the Samplomatic Qiskit framework.</li><li><b>Tanishq</b>, IBM Research Summer Internship, 2026. Dual-degree student, BITS Pilani Goa. Co-mentored work on error mitigation across Hamiltonian classes with Qiskit implementations.</li><li><b>Chayan Patra</b>, IBM Quantum Global Research Mentorship, 2024–25. Ph.D. scholar, Department of Chemistry, IIT Bombay. Sample-based diagonalization with machine learning.</li><li><b>Hriday Sabharwal</b>, IBM Quantum Global Research Mentorship, 2024–25. Ph.D. scholar, University of Southern California. Non-diagonal Hamiltonian simulation.</li><li><b>Mohammad Aamir Sohail</b>, IBM Quantum Global Research Mentorship, 2024–25. QUAD Fellow and Ph.D. scholar, EECS, University of Michigan. Quantum optimization.</li></ul>
