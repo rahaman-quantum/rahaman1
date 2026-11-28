@@ -100,6 +100,20 @@ section>p+p{margin-top:.9em}
 @media (max-width:560px){.fig{grid-template-columns:1fr}.toeplitz{max-width:220px}}
 
 .plain{font-size:1.05rem}
+.highlight{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center;margin-top:28px;padding:22px;background:#f8fae0;border-left:4px solid var(--lime)}
+.hl-video{aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;position:relative}
+.hl-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hl-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:linear-gradient(135deg,#343b6a,#1f2547);cursor:pointer;display:block}
+.hl-play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92;transition:opacity .2s}
+.hl-play:hover img{opacity:1}
+.hl-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:transform .15s}
+.hl-play:hover .hl-icon{transform:translate(-50%,-50%) scale(1.08)}
+.hl-play:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.hl-label{font-family:var(--sans);font-size:.85rem;font-weight:700;color:var(--navy);display:inline-block;background:var(--lime);padding:.1rem .55rem;border-radius:2px}
+.highlight .hl-title{all:unset;display:block;font-family:var(--sans);font-weight:700;font-size:1.28rem;line-height:1.25;letter-spacing:-.015em;color:var(--ink);margin:.55rem 0 .5rem}
+.hl-text p:not(.hl-label):not(.hl-links){font-size:.98rem;line-height:1.6;color:#33333a}
+.hl-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.7rem;font-family:var(--sans);font-weight:600;font-size:.95rem}
+@media (max-width:700px){.highlight{grid-template-columns:1fr;padding:16px}}
 
 /* footer */
 .foot{margin-top:64px;border-top:4px solid var(--lime);background:var(--gray);padding:22px 0 30px;font-family:var(--sans);font-size:.88rem;color:var(--muted)}
@@ -138,6 +152,21 @@ section>p+p{margin-top:.9em}
         <div><dt>Profiles</dt><dd><a href="https://scholar.google.com/citations?user=_ZZbn1MAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://www.linkedin.com/in/mostafizur-rahaman-phd-0698b3a6/" target="_blank" rel="noopener">LinkedIn</a></dd></div>
       </dl>
     </div>
+
+    <aside class="highlight" aria-labelledby="hl-title">
+      <div class="hl-video">
+        <button type="button" class="hl-play" id="hl-play" aria-label="Play the talk video: Quantum Machine Learning for Near-Term Quantum Hardware">
+          <img src="https://i.ytimg.com/vi/ZiAK0fJsbAk/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" onerror="this.style.visibility='hidden'"/>
+          <span class="hl-icon" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.2 34 .2 34 .2s-21.3 0-26.6 1.5c-2.9.8-5.1 3.1-5.9 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.2 5.9 6 5.3 1.5 26.6 1.5 26.6 1.5s21.3 0 26.6-1.5c2.9-.8 5.1-3.1 5.9-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#343b6a"/><path d="M27 34l18-10-18-10z" fill="#e2e736"/></svg></span>
+        </button>
+      </div>
+      <div class="hl-text">
+        <p class="hl-label">Recent talk</p>
+        <h2 class="hl-title" id="hl-title">Quantum Machine Learning for Near-Term Quantum Hardware</h2>
+        <p>Invited talk at Europe-Asia Quantum Horizons 2026, hosted by NTU Singapore, 7 November 2026. The talk covers quantum machine learning for today's quantum devices, including quantum reservoir computing.</p>
+        <p class="hl-links"><a href="https://www.youtube.com/watch?v=ZiAK0fJsbAk" target="_blank" rel="noopener">Watch on YouTube</a><a href="https://horizons.eaq.events/#prednasejici" target="_blank" rel="noopener">Event page</a></p>
+      </div>
+    </aside>
   </section>
 
   <section id="interests" aria-labelledby="h-int">
@@ -194,7 +223,7 @@ section>p+p{margin-top:.9em}
   <section id="talks" aria-labelledby="h-talk">
     <h2 id="h-talk">Invited Talks</h2>
     <h3>International</h3>
-    <ul class="list"><li><b>Nov 2026.</b> Quantum in Medicine. Invited talk, Karolinska Institutet, Stockholm.</li><li><b>Nov 2026.</b> Quantum Machine Learning for Near-Term Quantum Hardware. Invited talk, Europe-Asia Quantum Horizons 2026, hosted by NTU Singapore (online). <a href="https://horizons.eaq.events/#prednasejici" target="_blank" rel="noopener">Event</a></li><li><b>Nov 2026.</b> Quantum Computing-assisted 6G Communication. Speaker for KTH, MULTIPLY-6G plenary meeting (Horizon Europe SNS JU), TU Berlin. <a href="https://multiply-6g.eu/about/" target="_blank" rel="noopener">Project</a></li><li><b>Oct 2026.</b> Quantum Signal Processing and Learning for Next-Generation Communication Systems. Invited talk, Networked Systems Group, ETH Zürich. <a href="https://nsg.ee.ethz.ch" target="_blank" rel="noopener">Group</a></li><li><b>Mar 2026.</b> QuTiP and Julia Workshop 2026. Invited participant, RIKEN Center for Quantum Computing, Wako. <a href="https://qutip.org/2026/03/05/qutipworkshop.html" target="_blank" rel="noopener">Event</a></li><li><b>Sept 2025.</b> 233rd RQC Seminar. Invited talk, RIKEN Center for Quantum Computing, Wako. <a href="https://rqc.riken.jp/en/events/20250929_233rd-rqc-seminar.html" target="_blank" rel="noopener">Event</a></li><li><b>Jun 2025.</b> IEEE ISIT 2025 Quantum Hackathon. Guest speaker, IEEE Information Theory Society, Ann Arbor. <a href="https://2025.ieee-isit.org/quantum-hackathon" target="_blank" rel="noopener">Event</a></li><li><b>May 2025.</b> Indo-German Bilateral Workshop on Quantum Computing Technology. Distinguished speaker, SASTRA University with HZDR and IGSTC. <a href="https://timesofindia.indiatimes.com/city/trichy/sastra-conducts-indo-german-workshop/articleshow/121007841.cms" target="_blank" rel="noopener">Coverage</a></li><li><b>Oct 2024.</b> Quantum hardware demonstration. Invited demonstrator, World Telecommunication Standardization Assembly (WTSA-24), New Delhi.</li></ul>
+    <ul class="list"><li><b>Nov 2026.</b> Quantum in Medicine. Invited talk, Karolinska Institutet, Stockholm.</li><li><b>Nov 2026.</b> Quantum Machine Learning for Near-Term Quantum Hardware. Invited talk, Europe-Asia Quantum Horizons 2026, hosted by NTU Singapore (online). <a href="https://www.youtube.com/watch?v=ZiAK0fJsbAk" target="_blank" rel="noopener">Video</a></li><li><b>Nov 2026.</b> Quantum Computing-assisted 6G Communication. Speaker for KTH, MULTIPLY-6G plenary meeting (Horizon Europe SNS JU), TU Berlin. <a href="https://multiply-6g.eu/about/" target="_blank" rel="noopener">Project</a></li><li><b>Oct 2026.</b> Quantum Signal Processing and Learning for Next-Generation Communication Systems. Invited talk, Networked Systems Group, ETH Zürich. <a href="https://nsg.ee.ethz.ch" target="_blank" rel="noopener">Group</a></li><li><b>Mar 2026.</b> QuTiP and Julia Workshop 2026. Invited participant, RIKEN Center for Quantum Computing, Wako. <a href="https://qutip.org/2026/03/05/qutipworkshop.html" target="_blank" rel="noopener">Event</a></li><li><b>Sept 2025.</b> 233rd RQC Seminar. Invited talk, RIKEN Center for Quantum Computing, Wako. <a href="https://rqc.riken.jp/en/events/20250929_233rd-rqc-seminar.html" target="_blank" rel="noopener">Event</a></li><li><b>Jun 2025.</b> IEEE ISIT 2025 Quantum Hackathon. Guest speaker, IEEE Information Theory Society, Ann Arbor. <a href="https://2025.ieee-isit.org/quantum-hackathon" target="_blank" rel="noopener">Event</a></li><li><b>May 2025.</b> Indo-German Bilateral Workshop on Quantum Computing Technology. Distinguished speaker, SASTRA University with HZDR and IGSTC. <a href="https://timesofindia.indiatimes.com/city/trichy/sastra-conducts-indo-german-workshop/articleshow/121007841.cms" target="_blank" rel="noopener">Coverage</a></li><li><b>Oct 2024.</b> Quantum hardware demonstration. Invited demonstrator, World Telecommunication Standardization Assembly (WTSA-24), New Delhi.</li></ul>
     <h3>India</h3>
     <ul class="list"><li><b>Mar 2026.</b> Quantum Algorithms on Near-Term Hardware: From Utility Towards Advantage. Keynote, NQCOMP-2026, MIT Bangalore.</li><li><b>Feb 2026.</b> Road to Quantum Advantage. Keynote and TPC Chair, SPARC-QC 2026, NIT Rourkela. <a href="https://sites.google.com/view/sparc-qc-isqca-nit-rourkela/sparcqc2026" target="_blank" rel="noopener">Event</a></li><li><b>Dec 2025.</b> Quantum Machine Learning and Applications. Keynote, Workshop on Quantum Technologies, IIT Ropar.</li><li><b>Dec 2025.</b> Quantum Technology for Medical Imaging and Diagnosis. Invited talk, AROC 2025, AIIMS Delhi.</li><li><b>Oct 2025.</b> Quantum Computing in Near Term and Beyond: Challenges and Opportunities. Keynote, Qiskit Fall Fest, IIT Guwahati.</li><li><b>Apr 2025.</b> Quantum Computing Foundations and Quantum Chemistry. Technical sessions, IIT Delhi.</li><li><b>Mar 2025.</b> Quantum Technology Advances. Invited talk, DST-AICTE Program, MNIT Jaipur.</li><li><b>Feb 2025.</b> Quantum Utility Experiments on Hardware. Invited talk, Department of Chemistry, IIT Bombay. <a href="https://www.chem.iitb.ac.in/events-seminar/11276" target="_blank" rel="noopener">Event</a></li><li><b>Jan 2025.</b> Quantum Computing and Its Applications. Invited talk, Presidency University, Bangalore.</li><li><b>Dec 2024.</b> Quantum Computing Algorithms: From Utility Towards Advantage. Invited talk, NIT Rourkela.</li><li><b>Dec 2024.</b> International Symposium on Quantum Computing and Innovations. Speaker and panelist, CDAC Kolkata.</li><li><b>Aug 2024.</b> Quantum Simulation Algorithms and Applications. Invited talk, S. N. Bose National Centre for Basic Sciences, Kolkata.</li><li><b>Mar 2024.</b> Quantum Computing for Biology and Chemistry. Invited talks, IISER Pune and CDAC Pune.</li></ul>
   </section>
@@ -217,7 +246,7 @@ section>p+p{margin-top:.9em}
 
   <section id="news" aria-labelledby="h-news">
     <h2 id="h-news">In the News</h2>
-    <ul class="news"><li><span class="src">Times of India</span><a href="https://timesofindia.indiatimes.com/technology/times-techies/ibm-is-at-the-forefront-of-quantum-computing-tech/articleshow/111619851.cms" target="_blank" rel="noopener">IBM is at the Forefront of Quantum Computing Tech</a></li><li><span class="src">Times of India</span><a href="https://timesofindia.indiatimes.com/city/trichy/sastra-conducts-indo-german-workshop/articleshow/121007841.cms" target="_blank" rel="noopener">SASTRA Conducts Indo-German Workshop on Quantum Technologies</a></li><li><span class="src">IEEE ISIT 2025</span><a href="https://2025.ieee-isit.org/quantum-hackathon" target="_blank" rel="noopener">Quantum Hackathon: Where Quantum Computing Meets Information Theory</a></li></ul>
+    <ul class="news"><li><span class="src">Europe-Asia Quantum Horizons 2026, YouTube</span><a href="https://www.youtube.com/watch?v=ZiAK0fJsbAk" target="_blank" rel="noopener">Talk video: Quantum Machine Learning for Near-Term Quantum Hardware</a></li><li><span class="src">Times of India</span><a href="https://timesofindia.indiatimes.com/technology/times-techies/ibm-is-at-the-forefront-of-quantum-computing-tech/articleshow/111619851.cms" target="_blank" rel="noopener">IBM is at the Forefront of Quantum Computing Tech</a></li><li><span class="src">Times of India</span><a href="https://timesofindia.indiatimes.com/city/trichy/sastra-conducts-indo-german-workshop/articleshow/121007841.cms" target="_blank" rel="noopener">SASTRA Conducts Indo-German Workshop on Quantum Technologies</a></li><li><span class="src">IEEE ISIT 2025</span><a href="https://2025.ieee-isit.org/quantum-hackathon" target="_blank" rel="noopener">Quantum Hackathon: Where Quantum Computing Meets Information Theory</a></li></ul>
   </section>
 
   <section id="contact" aria-labelledby="h-con">
@@ -249,6 +278,17 @@ section>p+p{margin-top:.9em}
     ['interests','bio','honors','publications','talks','teaching','news','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
   }
   window.addEventListener('scroll',function(){if(atBottom())mark('contact');},{passive:true});
+
+  /* highlight video: load the YouTube player on click */
+  var play=document.getElementById('hl-play');
+  if(play){play.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/ZiAK0fJsbAk?autoplay=1&rel=0';
+    f.title='Quantum Machine Learning for Near-Term Quantum Hardware, EAQH 2026';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';
+    play.replaceWith(f);
+  });}
 
   /* visitor counter: GoatCounter (no cookies). Set up once at goatcounter.com with the code below. */
   var GC='rahaman1';
