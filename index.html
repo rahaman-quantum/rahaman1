@@ -117,7 +117,9 @@ section>p+p{margin-top:.9em}
 
 /* footer */
 .foot{margin-top:64px;border-top:4px solid var(--lime);background:var(--gray);padding:22px 0 30px;font-family:var(--sans);font-size:.88rem;color:var(--muted)}
-.foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+.foot-in{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.foot-in p{margin:0;white-space:nowrap}
+.visits{margin-left:auto;text-align:right}
 .visits span{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -263,7 +265,7 @@ section>p+p{margin-top:.9em}
 <footer class="foot">
   <div class="wrap foot-in">
     <p>© 2026 Mostafizur Rahaman</p>
-    <p class="visits" id="visits" hidden>Visitors: <span id="visit-count"></span></p>
+    <p class="visits" id="visits">Visitors: <span id="visit-count">…</span></p>
   </div>
 </footer>
 
@@ -298,9 +300,9 @@ section>p+p{margin-top:.9em}
   if(window.fetch){
     fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json')
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-      .then(function(j){if(j&&j.count){document.getElementById('visit-count').textContent=j.count;document.getElementById('visits').hidden=false;}})
-      .catch(function(){});
-  }
+      .then(function(j){if(!j||!j.count)throw new Error('no count');document.getElementById('visit-count').textContent=j.count;})
+      .catch(function(){document.getElementById('visits').hidden=true;});
+  } else {document.getElementById('visits').hidden=true;}
 })();
 </script>
 </body>
