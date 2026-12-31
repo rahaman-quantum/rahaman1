@@ -53,7 +53,15 @@ a:hover{text-decoration-color:var(--accent)}
 @media (max-width:880px){.home{display:none}.site nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:20px}}
 
 /* page head, in the manner of a faculty profile */
-.head{padding:56px 0 8px}
+.head{padding:0 0 8px}
+.cover{position:relative;display:flex;align-items:flex-end;width:100vw;min-height:min(62vh,500px);margin-left:calc(50% - 50vw);background:var(--navy);color:#fff;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,29,62,.84) 0,rgba(24,29,62,.7) 48%,rgba(24,29,62,.56) 70%,rgba(24,29,62,0) 94%)}
+.cover .wrap{position:relative;z-index:1;padding:64px 0 44px}
+.cover h1{font-size:clamp(2.4rem,6.2vw,3.9rem)}
+.cover .title{color:var(--lime)}
+.cover .tagline{color:#fff;font-size:1.12rem;margin-top:.8rem}
+@media (max-width:760px){.cover::after{background:rgba(24,29,62,.68)}}
 h1{font-family:var(--sans);font-weight:700;font-size:clamp(2.2rem,5.4vw,3.1rem);line-height:1.05;letter-spacing:-.03em}
 .title{font-family:var(--sans);font-weight:600;font-size:1.15rem;margin-top:.5rem;color:var(--red)}
 .tagline{color:var(--muted);margin-top:.35rem;max-width:40em}
@@ -172,6 +180,7 @@ section>p+p{margin-top:.9em}
 .latest-item .lt-title{font-family:var(--sans);font-weight:700;font-size:1.2rem;line-height:1.3;letter-spacing:-.015em;margin:.55rem 0 .4rem}
 .latest-item p:not(.hl-label){font-size:.98rem;line-height:1.6;color:#33333a}
 @media (max-width:700px){.latest-item{padding:16px}}
+.teach-link{margin:0 0 1.4rem}
 
 /* footer */
 .foot{margin-top:64px;border-top:4px solid var(--lime);background:var(--gray);padding:22px 0 30px;font-family:var(--sans);font-size:.88rem;color:var(--muted)}
@@ -191,7 +200,7 @@ section>p+p{margin-top:.9em}
   <div class="wrap site-in">
     <a class="home" href="#top">Mostafizur Rahaman Laskar</a>
     <nav aria-label="Sections">
-      <a href="#interests">Research</a><a href="#publications">Publications</a><a href="#bio">Biography</a><a href="#honors">Honors</a><a href="#talks">Talks</a><a href="#teaching">Teaching</a><a href="#news">News</a><a href="#service">Volunteering</a><a href="#contact">Contact</a>
+      <a href="#interests">Research</a><a href="#publications">Publications</a><a href="#bio">Biography</a><a href="#honors">Honors</a><a href="#talks">Talks</a><a href="teaching.html" data-section="teaching">Teaching</a><a href="#news">News</a><a href="#service">Volunteering</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -199,9 +208,15 @@ section>p+p{margin-top:.9em}
 <main id="main" class="wrap">
 
   <section class="head" id="top" aria-labelledby="name">
-    <h1 id="name">Mostafizur Rahaman</h1>
-    <p class="title">Postdoctoral Researcher, KTH Royal Institute of Technology</p>
-    <p class="tagline">Quantum algorithms for spectral estimation, simulation and learning.</p>
+    <div class="cover">
+      <!-- cover photo: change the file name or link here -->
+      <img src="cover.jpg" alt="Cherry trees in blossom along a road under a blue sky" width="1920" height="1440" fetchpriority="high"/>
+      <div class="wrap">
+        <h1 id="name">Mostafizur Rahaman L., PhD</h1>
+        <p class="title">Scientist, IBM Quantum</p>
+        <p class="tagline">Quantum Algorithms: Quantum Information and Computing</p>
+      </div>
+    </div>
 
     <div class="card">
       <img class="photo" src="IMG_7749.jpg" alt="Portrait of Mostafizur Rahaman Laskar" width="745" height="846"/>
@@ -292,7 +307,7 @@ section>p+p{margin-top:.9em}
     <div class="latest-item" aria-labelledby="lt-ki">
       <p class="hl-label">Teaching, Spring 2027</p>
       <h3 class="lt-title" id="lt-ki">Invited to teach in the course AI for Medicine at Karolinska Institutet</h3>
-      <p>I will teach the quantum computing part of the course AI for Medicine at Karolinska Institutet, Solna, in the Spring 2027 session.</p>
+      <p>I will teach the quantum computing part of the course AI for Medicine at Karolinska Institutet, Solna, in the Spring 2027 session. <a href="karolinska.html">Course page</a></p>
     </div>
     <div class="latest-item">
       <p class="hl-label">New paper, December 2026</p>
@@ -355,7 +370,7 @@ section>p+p{margin-top:.9em}
 
   <section id="honors" aria-labelledby="h-hon">
     <h2 id="h-hon">Awards and Honors</h2>
-    <ul class="list"><li><b>2024.</b> Distinguished Research Paper Award, IBM Research. Selected across all IBM Research units in India, for "Efficient Simulation of Potential Energy Operators on Quantum Hardware: A Study on Sodium Iodide (NaI)", Scientific Reports.</li><li><b>2022, 2023.</b> National recognition for commendable research. NCC, PMRF, Government of India, in two consecutive years.</li><li><b>2021.</b> Prime Minister's Research Fellowship (PMRF). Government of India.</li><li><b>2021, 2022.</b> Qualcomm Innovation Fellowship, Finalist. In two consecutive years.</li><li><b>2022, 2023.</b> IBM Quantum Researcher Program, Member. Extended access to IBM Quantum hardware.</li><li><b>2019, 2023.</b> Travel grants. Institutional travel grants to present at IEEE VTC.</li><li><b>2018 – 2020.</b> Project fellowship, Airbus. During M.S. research at IIT Kharagpur.</li><li><b>2014.</b> National Robotics Finalist. IIT Delhi.</li><li><b>2012 – 2016.</b> Full tuition scholarship. Undergraduate studies in ECE, awarded to the top 5% of students.</li></ul>
+    <ul class="list"><li><b>2026.</b> EU Commission Travel Support for a visit to ETH Zurich, Switzerland.</li><li><b>2024.</b> Distinguished Research Paper Award, IBM Research. Selected across all IBM Research units in India, for "Efficient Simulation of Potential Energy Operators on Quantum Hardware: A Study on Sodium Iodide (NaI)", Scientific Reports.</li><li><b>2022, 2023.</b> National recognition for commendable research. NCC, PMRF, Government of India, in two consecutive years.</li><li><b>2021.</b> Prime Minister's Research Fellowship (PMRF). Government of India.</li><li><b>2021, 2022.</b> Qualcomm Innovation Fellowship, Finalist. In two consecutive years.</li><li><b>2022, 2023.</b> IBM Quantum Researcher Program, Member. Extended access to IBM Quantum hardware.</li><li><b>2019, 2023.</b> Travel grants. Institutional travel grants to present at IEEE VTC.</li><li><b>2018 – 2020.</b> Project fellowship, Airbus. During M.S. research at IIT Kharagpur.</li><li><b>2014.</b> National Robotics Finalist. IIT Delhi.</li><li><b>2012 – 2016.</b> Full tuition scholarship. Undergraduate studies in ECE, awarded to the top 5% of students.</li></ul>
   </section>
 
   <section id="talks" aria-labelledby="h-talk">
@@ -370,10 +385,13 @@ section>p+p{margin-top:.9em}
 
   <section id="teaching" aria-labelledby="h-teach">
     <h2 id="h-teach">Teaching and Mentoring</h2>
-    
+    <div class="latest-item teach-link">
+      <p>All lectures, notes and notebooks are arranged step by step on the teaching page.</p>
+      <p class="hl-links"><a href="teaching.html">Open the teaching page</a><a href="karolinska.html">Course at Karolinska Institutet, Spring 2027</a></p>
+    </div>
     <p>Recorded lectures and class notes for students learning quantum computing, from linear algebra to Shor's algorithm and quantum channels. All lectures are free on YouTube. Essential code files are available on <a href="https://github.com/rahaman-quantum?tab=repositories" target="_blank" rel="noopener">my GitHub profile</a>.</p>
     <h3>Appointments</h3>
-    <p> As an Adjunct Fellow Faculty at S. N. Bose National Center for Basic Sciences Kolkata, I taught Quantum Computing and its Application in Physics in Spring, 2025 semester as a lecture series jointly with Prof. Manoranjan Kumar and Dr. Ritajit Majumdar. I was inivited for NQM lecture recording at IIT Kanpur on QT01, and teaching courses at AICTE courses on Quantum technologies hosted by MNIT online. I will teach at Karolinska Institutet, Solna in Spring 2027 on Quantum AI for Medicine jointly with Professors at KI. </p>
+    <p>As an Adjunct Fellow Faculty at S. N. Bose National Centre for Basic Sciences Kolkata, I taught Quantum Computing and its Application in Physics in Spring, 2025 semester as a lecture series jointly with Prof. Manoranjan Kumar and Dr. Ritajit Majumdar. I was invited for NQM lecture recording at IIT Kanpur on QT01, and teaching courses at AICTE courses on Quantum technologies hosted by MNIT online. I will teach at Karolinska Institutet, Solna in Spring 2027 on Quantum AI for Medicine jointly with Professors at KI.</p>
     <h3>Notebooks</h3>
     <ul class="list">
       <li><b>Qiskit.</b> <a href="https://github.com/rahaman-quantum/qiskit_codes" target="_blank" rel="noopener">Introduction to Quantum Computing with Qiskit 2.x</a>. A beginner's notebook with short, runnable examples, from qubits and gates to algorithms, protocols and circuit synthesis.</li>
@@ -387,10 +405,10 @@ section>p+p{margin-top:.9em}
     <h3>Books and lecture notes</h3>
     <ul class="list"><li>M. R. Laskar and R. Goel, <i>Ket Zero and Ket One</i>, Goyal Publishers (2026). An introductory quantum computing book for students and practitioners. <a href="https://www.amazon.in/gp/product/B0G6D2HT3G" target="_blank" rel="noopener">Amazon</a>, <a href="https://drive.google.com/file/d/10PoERiUmUSmo5BAbV-c099Y1nAnbrB7L/view?usp=sharing" target="_blank" rel="noopener">table of contents</a>.</li><li>M. R. Laskar, <i>Quantum Machine Learning: Theory, Models and Practice</i> (self-published lecture notes, 2026). <a href="https://www.amazon.com/dp/B0HVFXCM6K" target="_blank" rel="noopener">Amazon</a></li></ul>
     <h3>Courses</h3>
-    <ul class="list"><li><b>Spring 2027.</b> Invited teacher, AI for Medicine, Karolinska Institutet, Solna. Quantum computing part of the course.</li><li><b>2025 – 2026.</b> AICTE Faculty Development Programme. Lectures in Foundations of Quantum Technology (QT01), Quantum Computing (QT05) and Quantum Information and Communication (QT06).</li><li><b>Spring 2025.</b> Visiting Fellow, S. N. Bose National Centre for Basic Sciences, Kolkata. Taught the course Quantum Computing and Its Applications.</li><li><b>Feb 2025.</b> Instructor, QT01 Survey of Quantum Technology, IIT Kanpur. Recorded 20 hours of lectures under the National Quantum Mission.</li><li><b>2022 – 2023.</b> PMRF external teaching assistantship. Algorithm Design and Analysis; Mathematics for Machine Learning.</li><li><b>2021 – 2022.</b> Teaching assistant, NPTEL. Signal Processing for mm-Wave Communication for 5G and Beyond.</li></ul>
-    <h3>Mentoring</h3>
-    <p>I enjoy mentoring students and early-career researchers on focused problems in quantum algorithms, quantum information processing and hardware-aware quantum computing, through IBM Research internships, the IBM Quantum Global Research Mentorship program and collaborative academic projects.</p>
-    <ul class="list"><li><b>Yash Saxena</b>, IBM Research Summer Internship, 2026. Ph.D. researcher in Physics, National Tsing Hua University, Taiwan. Co-mentored work on a utility-scale workload knowledge base and the Samplomatic Qiskit framework.</li><li><b>Tanishq</b>, IBM Research Summer Internship, 2026. Dual-degree student, BITS Pilani Goa. Co-mentored work on error mitigation across Hamiltonian classes with Qiskit implementations.</li><li><b>Chayan Patra</b>, IBM Quantum Global Research Mentorship, 2024–25. Ph.D. scholar, Department of Chemistry, IIT Bombay. Sample-based diagonalization with machine learning.</li><li><b>Hriday Sabharwal</b>, IBM Quantum Global Research Mentorship, 2024–25. Ph.D. scholar, University of Southern California. Non-diagonal Hamiltonian simulation.</li><li><b>Mohammad Aamir Sohail</b>, IBM Quantum Global Research Mentorship, 2024–25. QUAD Fellow and Ph.D. scholar, EECS, University of Michigan. Quantum optimization.</li></ul>
+    <ul class="list"><li><b>Spring 2027.</b> Invited teacher, AI for Medicine, Karolinska Institutet, Solna. Quantum computing part of the course. <a href="karolinska.html">Course page</a></li><li><b>2025 – 2026.</b> AICTE Faculty Development Programme. Lectures in Foundations of Quantum Technology (QT01), Quantum Computing (QT05) and Quantum Information and Communication (QT06).</li><li><b>Spring 2025.</b> Visiting Fellow, S. N. Bose National Centre for Basic Sciences, Kolkata. Taught the course Quantum Computing and Its Applications.</li><li><b>Feb 2025.</b> Instructor, QT01 Survey of Quantum Technology, IIT Kanpur. Recorded 20 hours of lectures under the National Quantum Mission.</li><li><b>2022 – 2023.</b> PMRF external teaching assistantship. Algorithm Design and Analysis; Mathematics for Machine Learning.</li><li><b>2021 – 2022.</b> Teaching assistant, NPTEL. Signal Processing for mm-Wave Communication for 5G and Beyond.</li></ul>
+    <h3>Collaborations/Mentorship</h3>
+    <p>I enjoy mentoring/collaborating with students and early-career researchers on focused problems in quantum algorithms, quantum information processing and hardware-aware quantum computing, through my affiliations and collaborative academic projects.</p>
+    <ul class="list"><li><b>Shudi Weng</b>, December 2026 – present. Doctoral student, Information Science and Engineering, KTH Royal Institute of Technology. Quantum AI.</li><li><b>Raghav Bongole</b>, December 2026 – present. Doctoral student, Information Science and Engineering, KTH Royal Institute of Technology. Quantum machine learning.</li><li><b>Yash Saxena</b>, IBM Research Summer Internship, 2026. Ph.D. researcher in Physics, National Tsing Hua University, Taiwan. Co-mentored work on a utility-scale workload knowledge base and the Samplomatic Qiskit framework.</li><li><b>Tanishq</b>, IBM Research Summer Internship, 2026. Dual-degree student, BITS Pilani Goa. Co-mentored work on error mitigation across Hamiltonian classes with Qiskit implementations.</li><li><b>Chayan Patra</b>, IBM Quantum Global Research Mentorship, 2024–25. Ph.D. scholar, Department of Chemistry, IIT Bombay. Sample-based diagonalization with machine learning.</li><li><b>Hriday Sabharwal</b>, IBM Quantum Global Research Mentorship, 2024–25. Ph.D. scholar, University of Southern California. Non-diagonal Hamiltonian simulation.</li><li><b>Mohammad Aamir Sohail</b>, IBM Quantum Global Research Mentorship, 2024–25. QUAD Fellow and Ph.D. scholar, EECS, University of Michigan. Quantum optimization.</li></ul>
   </section>
 
   <section id="news" aria-labelledby="h-news">
@@ -437,7 +455,7 @@ section>p+p{margin-top:.9em}
 (function(){
   /* section highlight in the header */
   var links=[].slice.call(document.querySelectorAll('.site nav a'));
-  function mark(id){links.forEach(function(a){a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+id));});}
+  function mark(id){links.forEach(function(a){a.setAttribute('aria-current',String((a.dataset.section||a.getAttribute('href').slice(1))===id));});}
   function atBottom(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4;}
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!atBottom())mark(e.target.id);});},{rootMargin:'-35% 0px -60% 0px'});
